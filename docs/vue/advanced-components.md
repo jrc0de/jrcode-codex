@@ -37,3 +37,24 @@ app.mount("#app")
 ::: tip Attention
 L'enregistrement doit se faire entre `createApp()` et `app.mount()`.
 :::
+
+## Style scoped
+
+Par défaut, les règles d'un bloc `<style>` sont globales : elles peuvent toucher tous les composants de l'application. Avec l'attribut `scoped`, elles ne s'appliquent qu'au composant courant.
+
+```vue
+<template>
+   <button class="btn">Valider</button>
+</template>
+
+<style scoped>
+.btn {
+   background: seagreen;
+   color: white;
+}
+</style>
+```
+
+::: tip Attention
+`scoped` n'isole pas complètement le composant : les styles globaux continuent de s'y appliquer.
+:::
