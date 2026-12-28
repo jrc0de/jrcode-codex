@@ -200,13 +200,13 @@ Par défaut, les attributs sont transmis uniquement à l'élément racine du com
 
 Pour un composant profondément imbriqué nous devons passer la même prop sur toute la chaîne parente. Bien que le composant `<Footer>` n'utilise pas du tout ces props, il doit malgré tout les déclarer et les transmettre uniquement afin que `<DeepChild>` puisse y accéder. C'est ce qu'on appelle le _props drilling_.
 
-![Texte alternatif](/vue/prop-drilling.png)
+![Props drilling](/vue/prop-drilling.png)
 
 ## Provide et inject
 
 Les fonctions `provide` et `inject` permettent d'éviter le _props drilling_ : un composant fournit une valeur, et tous ses descendants, quelle que soit leur profondeur, peuvent l'injecter. La fonction `provide()` reçoit deux arguments : la clé d'injection (une chaîne de caractères ou un `Symbol`) et la valeur à fournir. La fonction `inject()` reçoit la même clé et retourne la valeur fournie.
 
-![Texte alternatif](/vue/provide-inject.png)
+![Provide et inject](/vue/provide-inject.png)
 
 ```vue
 <!-- Composant parent -->

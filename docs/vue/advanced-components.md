@@ -61,43 +61,51 @@ Par défaut, les règles d'un bloc `<style>` sont globales : elles peuvent touch
 
 ## Les slots
 
-Les _props_ permettent à un parent de transmettre des données à un enfant. Les _slots_ lui permettent de transmettre un morceau de template. Dans l'exemple suivant, `BaseButton` est l'enfant et `App` est le parent qui l'utilise. Le parent écrit le contenu à transmettre entre les balises du composant. L'enfant indique avec `<slot>` où insérer ce contenu. « Valider » est le contenu par défaut.
+Les _props_ permettent à un parent de transmettre des données à un enfant. Les _slots_ lui permettent de transmettre un morceau de template. Dans l'exemple suivant, `FancyButton` est l'enfant et `App` est le parent qui l'utilise. Le parent écrit le contenu à transmettre entre les balises du composant. L'enfant indique avec `<slot>` où l'insérer. « Valider » est le contenu par défaut.
 
-```vue
+![Les slots](/vue/slots1.png)
+
+```vue-html
 <!-- App.vue (parent) -->
-<BaseButton />
-<BaseButton>Supprimer</BaseButton>
+<FancyButton />
+<FancyButton>Click Me</FancyButton>
 ```
 
 ```vue
-<!-- BaseButton.vue (enfant) -->
+<!-- FancyButton.vue (enfant) -->
 <template>
-   <button class="btn">
+   <button class="fancy-btn">
       <slot>Valider</slot>
    </button>
 </template>
 ```
 
-## Slots nommés
+## Les slots nommés
 
 Un composant peut avoir plusieurs emplacements. Pour les distinguer, on leur donne un nom et l'emplacement sans nom est le _slot_ par défaut. Le parent indique quel _slot_ remplir avec la directive `v-slot`, placée sur une balise `<template>`. La syntaxe `#header` est le raccourci de `v-slot:header`.
 
-```vue
+![Slots nommés](/vue/slots2.png)
+
+```vue-html
 <!-- App.vue (parent) -->
-<BaseCard>
+<BaseLayout>
    <template v-slot:header>
       <h2>Mon titre</h2>
    </template>
-   <p>Le corps de la carte.</p>
-</BaseCard>
+   <p>Le contenu principal.</p>
+</BaseLayout>
 ```
 
 ```vue
-<!-- BaseCard.vue (enfant) -->
+<!-- BaseLayout.vue (enfant) -->
 <template>
-   <article class="card">
+   <div class="container">
       <header><slot name="header" /></header>
       <main><slot /></main>
-   </article>
+   </div>
 </template>
 ```
+
+::: tip Astuce
+Le `<slot />` sans nom s'appelle en réalité `default`. Le parent n'a pas besoin de le désigner, mais il peut le faire avec `v-slot:default` (ou `#default`).
+:::
