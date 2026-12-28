@@ -64,16 +64,40 @@ Par défaut, les règles d'un bloc `<style>` sont globales : elles peuvent touch
 Les _props_ permettent à un parent de transmettre des données à un enfant. Les _slots_ lui permettent de transmettre un morceau de template. Dans l'exemple suivant, `BaseButton` est l'enfant et `App` est le parent qui l'utilise. Le parent écrit le contenu à transmettre entre les balises du composant. L'enfant indique avec `<slot>` où insérer ce contenu. « Valider » est le contenu par défaut.
 
 ```vue
-<!-- App.vue -->
+<!-- App.vue (parent) -->
 <BaseButton />
 <BaseButton>Supprimer</BaseButton>
 ```
 
 ```vue
-<!-- BaseButton.vue -->
+<!-- BaseButton.vue (enfant) -->
 <template>
    <button class="btn">
       <slot>Valider</slot>
    </button>
+</template>
+```
+
+## Slots nommés
+
+Un composant peut avoir plusieurs emplacements. Pour les distinguer, on leur donne un nom et l'emplacement sans nom est le _slot_ par défaut. Le parent indique quel _slot_ remplir avec la directive `v-slot`, placée sur une balise `<template>`. La syntaxe `#header` est le raccourci de `v-slot:header`.
+
+```vue
+<!-- App.vue (parent) -->
+<BaseCard>
+   <template v-slot:header>
+      <h2>Mon titre</h2>
+   </template>
+   <p>Le corps de la carte.</p>
+</BaseCard>
+```
+
+```vue
+<!-- BaseCard.vue (enfant) -->
+<template>
+   <article class="card">
+      <header><slot name="header" /></header>
+      <main><slot /></main>
+   </article>
 </template>
 ```
