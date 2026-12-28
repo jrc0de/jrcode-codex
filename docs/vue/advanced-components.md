@@ -58,3 +58,22 @@ Par défaut, les règles d'un bloc `<style>` sont globales : elles peuvent touch
 ::: tip Attention
 `scoped` n'isole pas complètement le composant : les styles globaux continuent de s'y appliquer.
 :::
+
+## Les slots
+
+Les _props_ permettent à un parent de transmettre des données à un enfant. Les _slots_ lui permettent de transmettre un morceau de template. Dans l'exemple suivant, `BaseButton` est l'enfant et `App` est le parent qui l'utilise. Le parent écrit le contenu à transmettre entre les balises du composant. L'enfant indique avec `<slot>` où insérer ce contenu. « Valider » est le contenu par défaut.
+
+```vue
+<!-- App.vue -->
+<BaseButton />
+<BaseButton>Supprimer</BaseButton>
+```
+
+```vue
+<!-- BaseButton.vue -->
+<template>
+   <button class="btn">
+      <slot>Valider</slot>
+   </button>
+</template>
+```
