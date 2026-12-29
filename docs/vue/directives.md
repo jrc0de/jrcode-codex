@@ -2,14 +2,9 @@
 
 ## Introduction
 
-Une directive est un attribut spécial, préfixé par `v-`, qui indique à Vue de faire quelque chose avec l'élément HTML sur lequel elle est placée. Sa syntaxe générale est `directive:argument.modificateur="expression"`.
+Une directive est un attribut spécial, préfixé par `v-`, qui indique à Vue de faire quelque chose avec l'élément HTML sur lequel elle est placée. Sa syntaxe générale est la suivante :
 
-| Élément        | Rôle                                                                                              | Exemple      |
-| -------------- | ------------------------------------------------------------------------------------------------- | ------------ |
-| `directive`    | Indique ce que Vue doit faire                                                                     | `v-on`       |
-| `argument`     | Précise sur quoi la directive agit                                                                | `submit`     |
-| `modificateur` | Ajuste son comportement, sans code supplémentaire. Il se place après un point et peut être chaîné | `prevent`    |
-| `expression`   | JavaScript évalué par Vue                                                                         | `onSubmit()` |
+![Directives](/vue/directive.png)
 
 ## Directive `v-html`
 
