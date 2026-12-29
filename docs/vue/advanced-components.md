@@ -109,3 +109,36 @@ Un composant peut avoir plusieurs emplacements. Pour les distinguer, on leur don
 ::: tip Astuce
 Le `<slot />` sans nom s'appelle en réalité `default`. Le parent n'a pas besoin de le désigner, mais il peut le faire avec `v-slot:default` (ou `#default`).
 :::
+
+## Les slots conditionnels
+
+Il arrive qu'un élément qui entoure un _slot_ ne doive apparaître que si le parent a rempli ce _slot_. Sans précaution, l'enfant affiche une balise vide, qui garde ses marges, ses bordures ou son fond. Dans le template, l'objet `$slots` contient les _slots_ transmis par le parent. On le combine avec `v-if`.
+
+```vue
+<!-- BaseCard.vue (enfant) -->
+<template>
+   <div class="card">
+      <header v-if="$slots.header" class="card-header">
+         <slot name="header" />
+      </header>
+
+      <div class="card-body">
+         <slot />
+      </div>
+
+      <footer v-if="$slots.footer" class="card-footer">
+         <slot name="footer" />
+      </footer>
+   </div>
+</template>
+```
+
+```vue-html
+<!-- App.vue (parent) : pas de footer, donc pas de balise <footer> -->
+<BaseCard>
+   <template #header>
+      <h2>Mon titre</h2>
+   </template>
+   <p>Le contenu principal.</p>
+</BaseCard>
+```
