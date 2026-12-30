@@ -61,54 +61,19 @@ Par défaut, les règles d'un bloc `<style>` sont globales : elles peuvent touch
 
 ## Les slots
 
-Les _props_ permettent à un parent de transmettre des données à un enfant. Les _slots_ lui permettent de transmettre un morceau de template. Dans l'exemple suivant, `FancyButton` est l'enfant et `App` est le parent qui l'utilise. Le parent écrit le contenu à transmettre entre les balises du composant. L'enfant indique avec `<slot>` où l'insérer. « Valider » est le contenu par défaut.
+Les _props_ permettent à un parent de transmettre des données à un enfant. Les _slots_ lui permettent de transmettre un morceau de template. Dans le schéma suivant, `FancyButton` est l'enfant, utilisé par un composant parent. Le parent écrit le contenu à transmettre entre les balises du composant. L'enfant indique avec `<slot>` où l'insérer.
 
 ![Les slots](/vue/slots1.png)
 
-```vue-html
-<!-- App.vue (parent) -->
-<FancyButton />
-<FancyButton>Click Me</FancyButton>
-```
-
-```vue
-<!-- FancyButton.vue (enfant) -->
-<template>
-   <button class="fancy-btn">
-      <slot>Valider</slot>
-   </button>
-</template>
-```
+::: tip Astuce
+Un contenu facultatif, placé entre les balises `slot` de l'enfant, sert de valeur par défaut si le parent ne transmet rien.
+:::
 
 ## Les slots nommés
 
-Un composant peut avoir plusieurs emplacements. Pour les distinguer, on leur donne un nom et l'emplacement sans nom est le _slot_ par défaut. Le parent indique quel _slot_ remplir avec la directive `v-slot`, placée sur une balise `<template>`. La syntaxe `#header` est le raccourci de `v-slot:header`.
+Un composant peut avoir plusieurs emplacements. Pour les distinguer, on leur donne un nom. Celui qui n'en a pas est le _slot_ par défaut : son nom est en réalité `default`. Le parent indique quel _slot_ remplir avec la directive `v-slot`, placée sur une balise `<template>`. La syntaxe `#header` est le raccourci de `v-slot:header`. Pour le _slot_ par défaut, cette désignation est facultative, mais possible avec `v-slot:default`.
 
 ![Slots nommés](/vue/slots2.png)
-
-```vue-html
-<!-- App.vue (parent) -->
-<BaseLayout>
-   <template v-slot:header>
-      <h2>Mon titre</h2>
-   </template>
-   <p>Le contenu principal.</p>
-</BaseLayout>
-```
-
-```vue
-<!-- BaseLayout.vue (enfant) -->
-<template>
-   <div class="container">
-      <header><slot name="header" /></header>
-      <main><slot /></main>
-   </div>
-</template>
-```
-
-::: tip Astuce
-Le `<slot />` sans nom s'appelle en réalité `default`. Le parent n'a pas besoin de le désigner, mais il peut le faire avec `v-slot:default` (ou `#default`).
-:::
 
 ## Les slots conditionnels
 
@@ -142,3 +107,13 @@ Il arrive qu'un élément qui entoure un _slot_ ne doive apparaître que si le p
    <p>Le contenu principal.</p>
 </BaseCard>
 ```
+
+## Les scoped slots
+
+Le contenu d'un _slot_ est écrit dans le parent : il n'a donc pas accès aux données de l'enfant. Il arrive pourtant que le parent en ait besoin pour les afficher à sa façon. L'enfant les transmet en ajoutant des attributs sur `<slot>`. Le parent les récupère avec `v-slot`. On parle alors de _scoped slot_. Dans le schéma suivant, l'enfant transmet `text` et `count`, que le parent reçoit dans `receivedProps`.
+
+![Scoped slots](/vue/slots3.svg)
+
+::: tip Attention
+Si le parent utilise aussi un _slot_ nommé, le `v-slot` du _slot_ par défaut doit être placé sur sa propre balise `<template>`, et non sur le composant.
+:::
