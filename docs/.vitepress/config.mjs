@@ -26,7 +26,10 @@ export default defineConfig({
          },
          {
             text: "Frameworks",
-            items: [{ text: "Vue.js", link: "/vue" }],
+            items: [
+               { text: "Vue.js", link: "/vue" },
+               { text: "Astro", link: "/astro" },
+            ],
          },
          {
             text: "Outils",

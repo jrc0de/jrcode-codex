@@ -111,3 +111,10 @@ img:is([src*="/markdown."], [src*="/mei."], [src*="/zsh."]) {
 .VPFeature.link:hover {
    border-color: var(--vp-c-brand-1);
 }
+
+/* Accueil : 4 tuiles par ligne sur grand écran */
+@media (min-width: 960px) {
+   #VPContent .VPFeatures .items > .item {
+      width: 25%;
+   }
+}

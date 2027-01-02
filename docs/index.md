@@ -39,6 +39,12 @@ features:
      icon:
         src: /techno/vue.svg
 
+   - title: Astro
+     details: Framework web pour créer des sites rapides, orientés contenu.
+     link: /astro
+     icon:
+        src: /techno/astro.svg
+
    - title: SQL
      details: Langage de requêtes pour bases de données relationnelles.
      link: /sql/basic
