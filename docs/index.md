@@ -5,8 +5,8 @@ hero:
    name: "c0dex"
    text: "Documentation pour le développement web"
    image:
-      src: /ui/codex.webp
-      alt: JRDoc logo
+      src: /ui/plant.webp
+      alt: c0dex logo
 
 features:
    - title: JavaScript

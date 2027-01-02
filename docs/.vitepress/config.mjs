@@ -1,7 +1,7 @@
 import { defineConfig } from "vitepress"
 
 export default defineConfig({
-   head: [["link", { rel: "icon", href: "/ui/leaf.webp", type: "image/webp" }]],
+   head: [["link", { rel: "icon", href: "/ui/plant.webp", type: "image/webp" }]],
    title: "c0dex",
    description: "Documentation pour le développement web",
    appearance: "force-dark",
