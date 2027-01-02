@@ -6,10 +6,10 @@ export default defineConfig({
    description: "Documentation pour le développement web",
    appearance: "force-dark",
    themeConfig: {
-      logo: "/ui/leaf.webp",
+      logo: "/ui/plant.webp",
       socialLinks: [{ icon: "github", link: "https://github.com/jrc0de" }],
       footer: {
-         copyright: "© 2026 jrc0de",
+         copyright: "© 2026-2027 jrc0de",
       },
       nav: [
          {
