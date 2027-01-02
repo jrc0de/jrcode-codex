@@ -4,7 +4,7 @@ export default defineConfig({
    head: [["link", { rel: "icon", href: "/ui/plant.webp", type: "image/webp" }]],
    title: "c0dex",
    description: "Documentation pour le développement web",
-   appearance: true,
+   appearance: false,
    themeConfig: {
       logo: "/ui/plant.webp",
       socialLinks: [{ icon: "github", link: "https://github.com/jrc0de" }],

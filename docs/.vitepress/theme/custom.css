@@ -5,8 +5,8 @@
    border-top: none !important;
 }
 
-/* Thème clair uniquement : le sombre reste celui de VitePress */
-html:not(.dark) {
+/* Thème clair */
+:root {
    --vp-c-bg: #f8f1dc;
    --vp-c-bg-alt: #f1e4bd;
    --vp-c-bg-elv: #fcf7e8;
@@ -97,32 +97,12 @@ html:not(.dark) {
    }
 }
 
-/* Logos blancs : foncés en mode clair, la teinte orange de zsh est conservée */
-html:not(.dark) img:is([src*="/markdown."], [src*="/mei."], [src*="/zsh."]) {
+/* Logos blancs : affichés en foncé, la teinte orange de zsh est conservée */
+img:is([src*="/markdown."], [src*="/mei."], [src*="/zsh."]) {
    filter: invert(1) hue-rotate(180deg);
 }
 
-/* Sombre : ardoise neutre, accent doré */
-.dark {
-   --vp-c-bg: #22272e;
-   --vp-c-bg-alt: #1e2228;
-   --vp-c-bg-elv: #2d333b;
-   --vp-c-bg-soft: #2d333b;
-   --vp-c-text-1: #d9dee5;
-   --vp-c-text-2: #adb6c1;
-   --vp-c-text-3: #7d8793;
-   --vp-c-divider: #373e47;
-   --vp-c-gutter: #1a1e23;
-   --vp-c-border: #444c56;
-   --vp-code-block-bg: #1c2026;
-   --vp-c-brand-1: #f3cf84;
-   --vp-c-brand-2: #e2b960;
-   --vp-c-brand-3: #c99f45;
-   --vp-button-brand-text: #3a2a1a;
-   --vp-c-brand-soft: rgba(243, 207, 132, 0.14);
-}
-
-/* Éléments sélectionnés : même accent dans les deux thèmes */
+/* Éléments sélectionnés : accent doré */
 .VPSidebarItem.is-active > .item .text,
 .VPDocAsideOutline .outline-link.active {
    color: var(--vp-c-brand-1);
